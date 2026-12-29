@@ -20,7 +20,6 @@ function createToolContext(): ToolContext {
       COLS: 80,
       ROWS: 24,
     },
-    resvgOptions: {},
   };
 }
 

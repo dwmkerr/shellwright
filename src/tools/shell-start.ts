@@ -2,9 +2,24 @@ import { z } from "zod";
 import * as pty from "node-pty";
 import { randomUUID } from "crypto";
 import xterm from "@xterm/headless";
+import type { ITerminalAddon } from "@xterm/headless";
 const { Terminal } = xterm;
+import unicode11 from "@xterm/addon-unicode11";
+const { Unicode11Addon } = unicode11;
 import { getTheme, getThemesByType, DEFAULT_THEME, themes } from "../lib/themes.js";
 import { ToolContext, Session } from "./types.js";
+
+// Programs such as Neovim lay out text with Unicode 11 widths, where emoji take
+// two cells. xterm defaults to Unicode 6, where they take one, so every cell
+// after an emoji would be drawn one column left of where the program put it.
+export function createTerminal(cols: number, rows: number): InstanceType<typeof Terminal> {
+  const terminal = new Terminal({ cols, rows, allowProposedApi: true });
+  // The addon is typed against the browser terminal but only registers a width
+  // table, which the headless terminal supports.
+  terminal.loadAddon(new Unicode11Addon() as unknown as ITerminalAddon);
+  terminal.unicode.activeVersion = "11";
+  return terminal;
+}
 
 // Build a clean env for PTY sessions - removes vars that could cause terminal interference
 function getPtyEnv(): { [key: string]: string } {
@@ -69,11 +84,7 @@ export async function shellStart(
     env: getPtyEnv(),
   });
 
-  const terminal = new Terminal({
-    cols: termCols,
-    rows: termRows,
-    allowProposedApi: true,
-  });
+  const terminal = createTerminal(termCols, termRows);
 
   const session: Session = {
     id,

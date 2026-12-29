@@ -22,8 +22,6 @@ export interface Session {
   recording?: RecordingState;
 }
 
-import { ResvgRenderOptions } from "@resvg/resvg-js";
-
 export interface ToolContext {
   sessions: Map<string, Session>;
   getMcpSessionId: () => string | undefined;
@@ -38,5 +36,4 @@ export interface ToolContext {
     COLS: number;
     ROWS: number;
   };
-  resvgOptions: ResvgRenderOptions;
 }

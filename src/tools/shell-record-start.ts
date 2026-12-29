@@ -1,8 +1,8 @@
 import { z } from "zod";
 import * as fs from "fs/promises";
 import * as path from "path";
-import { Resvg } from "@resvg/resvg-js";
 import { bufferToSvg } from "../lib/buffer-to-svg.js";
+import { svgToPng } from "../lib/svg-to-png.js";
 import { drainTerminal } from "../lib/buffer-to-ansi.js";
 import { ToolContext } from "./types.js";
 
@@ -60,7 +60,7 @@ export async function shellRecordStart(
           fontFamily: context.config.FONT_FAMILY,
           border,
         });
-        const png = new Resvg(svg, context.resvgOptions).render().asPng();
+        const png = svgToPng(svg);
         const framePath = path.join(framesDir, `frame${String(frameNum).padStart(6, "0")}.png`);
         await fs.writeFile(framePath, png);
       } finally {
