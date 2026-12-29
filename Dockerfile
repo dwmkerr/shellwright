@@ -2,11 +2,14 @@ FROM node:20-slim
 
 WORKDIR /app
 
-# Install build dependencies for native modules
+# Install build dependencies for native modules, and fonts so screenshots
+# draw box drawing characters and colour emoji
 RUN apt-get update && apt-get install -y \
     python3 \
     make \
     g++ \
+    fonts-hack \
+    fonts-noto-color-emoji \
     && rm -rf /var/lib/apt/lists/*
 
 COPY package*.json ./

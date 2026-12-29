@@ -8,6 +8,7 @@ Automated recording and screenshot evaluations using Claude API with shellwright
 
 ```bash
 # Requires ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`)
+# EVAL_MODEL picks the model (default claude-sonnet-5-5)
 npm run eval
 
 # Run a single scenario

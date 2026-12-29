@@ -44,7 +44,8 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.24.3",
-    "@resvg/resvg-js": "^2.6.2",
+    "@napi-rs/canvas": "^1.2.1",
+    "@xterm/addon-unicode11": "^0.10.0-beta.334",
     "@xterm/headless": "^6.1.0-beta.156",
     "commander": "^14.0.2",
     "express": "^5.2.1",
