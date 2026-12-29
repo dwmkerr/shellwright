@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Publishes an existing release tag to npm, for a release whose publish failed.
+  workflow_dispatch:
+    inputs:
+      publish_tag:
+        description: Release tag to publish to npm, such as v0.1.12
+        required: true
 
 permissions:
   contents: write
@@ -108,20 +114,25 @@ jobs:
 
   publish-npm:
     needs: [release]
-    if: ${{ needs.release.outputs.released }}
+    if: ${{ needs.release.outputs.released || inputs.publish_tag }}
     runs-on: ubuntu-latest
+    # npm trusted publishing: npm checks the workflow's OIDC token against the
+    # trusted publisher set on npmjs.com, so there is no token to expire.
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.release.outputs.tag }}
+          ref: ${{ inputs.publish_tag || needs.release.outputs.tag }}
 
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
           registry-url: 'https://registry.npmjs.org'
 
+      # Trusted publishing needs npm 11.5.1 or later.
+      - run: npm install -g npm@^11.5.1
       - run: npm ci
       - run: npm run build
       - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
