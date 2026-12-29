@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y \
     python3 \
     make \
     g++ \
-    fonts-hack-ttf \
+    fonts-hack \
     fonts-noto-color-emoji \
     && rm -rf /var/lib/apt/lists/*
 
