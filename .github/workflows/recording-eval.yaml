@@ -41,7 +41,7 @@ jobs:
         if: github.event.action != 'closed' && steps.credentials.outputs.available == 'true'
         run: |
           sudo apt-get update
-          sudo apt-get install -y fonts-hack-ttf neovim
+          sudo apt-get install -y fonts-hack-ttf fonts-noto-color-emoji neovim
           fc-cache -fv
 
       - name: Setup Node.js
