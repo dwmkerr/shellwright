@@ -68,6 +68,9 @@ async function runScenario(scenarioPath: string): Promise<ScenarioResult> {
 
 ${prompt}`,
       options: {
+        // The SDK's default model is retired by the API over time, which fails
+        // every scenario with a 404; naming it keeps evaluations reproducible.
+        model: process.env.EVAL_MODEL || "claude-sonnet-5-5",
         permissionMode: "bypassPermissions",
         allowDangerouslySkipPermissions: true,
         mcpServers: {
